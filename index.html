@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gymcana Nipona — Andrea &amp; Álvaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --indigo: #1c3d52;
+    --indigo-deep: #0f232f;
+    --washi: #f3ead9;
+    --washi-soft: #ede1ca;
+    --washi-line: #d9c9a3;
+    --vermillion: #c1440e;
+    --vermillion-dark: #8f3009;
+    --ink: #241f1a;
+    --gold: #b6863c;
+    --moss: #5f6f42;
+    --paper-shadow: rgba(28, 61, 82, 0.14);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(193,68,14,0.05), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(28,61,82,0.05), transparent 40%),
+      var(--washi);
+    color: var(--ink);
+    font-family: 'Zen Maru Gothic', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .hero{
+    position: relative;
+    padding: 56px 0 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-kanji{
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15vw;
+    max-font-size: 120px;
+    color: rgba(28,61,82,0.06);
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    user-select: none;
+    z-index: 0;
+    white-space: nowrap;
+  }
+
+  .eyebrow{
+    position: relative;
+    z-index: 1;
+    display:inline-flex;
+    align-items:center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--vermillion-dark);
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before, .eyebrow::after{
+    content:"";
+    width: 22px;
+    height: 1px;
+    background: var(--vermillion);
+    opacity: 0.6;
+  }
+
+  h1{
+    position: relative;
+    z-index: 1;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: clamp(34px, 8vw, 52px);
+    margin: 0 0 6px;
+    color: var(--indigo-deep);
+    letter-spacing: 0.01em;
+  }
+
+  h1 span{
+    color: var(--vermillion);
+  }
+
+  .subtitle{
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    margin: 14px auto 0;
+    color: var(--indigo);
+    font-size: 15.5px;
+    opacity: 0.85;
+  }
+
+  .names{
+    position: relative;
+    z-index: 1;
+    margin-top: 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--moss);
+  }
+
+  /* ---------- RULES ---------- */
+
+  .rules{
+    background: #fffdf8;
+    border: 1px solid var(--washi-line);
+    border-radius: 4px;
+    padding: 24px 26px;
+    margin: 8px 0 36px;
+    box-shadow: 0 10px 30px var(--paper-shadow);
+    position: relative;
+  }
+
+  .rules::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; bottom:0;
+    width: 4px;
+    background: var(--vermillion);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .rules h2{
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--indigo-deep);
+    margin: 0 0 14px;
+  }
+
+  .rules ol{
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .rules li{ margin-bottom: 8px; }
+  .rules li:last-child{ margin-bottom: 0; }
+  .rules b{ color: var(--vermillion-dark); }
+
+  /* ---------- PROGRESS PATH ---------- */
+
+  .progress-block{
+    margin-bottom: 40px;
+  }
+
+  .progress-label{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--indigo);
+    margin-bottom: 10px;
+  }
+
+  #progressCount{ color: var(--vermillion); font-weight: 600; }
+
+  .torii-path{
+    display: flex;
+    gap: 5px;
+    align-items: flex-end;
+  }
+
+  .stone{
+    flex: 1;
+    height: 8px;
+    background: var(--washi-line);
+    border-radius: 2px;
+    transition: background 0.4s ease, transform 0.3s ease;
+  }
+
+  .stone.done{
+    background: var(--vermillion);
+  }
+
+  .torii-icon{
+    text-align: center;
+    margin-top: 18px;
+    font-size: 30px;
+    color: var(--washi-line);
+    transition: color 0.5s ease, transform 0.5s ease;
+    letter-spacing: 0.3em;
+  }
+
+  .torii-icon.lit{
+    color: var(--vermillion);
+    transform: scale(1.08);
+  }
+
+  .complete-msg{
+    text-align: center;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    color: var(--vermillion-dark);
+    margin-top: 6px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s ease;
+  }
+
+  .complete-msg.show{
+    opacity: 1;
+    max-height: 40px;
+  }
+
+  /* ---------- CHECKLIST ---------- */
+
+  .list{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card{
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #fffdf8;
+    border: 1px solid var(--washi-line);
+    border-radius: 4px;
+    padding: 18px 18px 18px 16px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    position: relative;
+  }
+
+  .card:hover{
+    border-color: var(--vermillion);
+    box-shadow: 0 8px 22px var(--paper-shadow);
+  }
+
+  .card:active{ transform: scale(0.995); }
+
+  .stamp{
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--vermillion);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--vermillion);
+    background: #fff;
+    transform: rotate(-3deg);
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+  }
+
+  .card.checked .stamp{
+    background: var(--vermillion);
+    color: #fff;
+    transform: rotate(-3deg) scale(1.08);
+    box-shadow: 0 0 0 3px rgba(193,68,14,0.15);
+  }
+
+  .stamp .num{
+    transition: opacity 0.15s ease;
+  }
+  .stamp .mark{
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+  }
+  .card.checked .stamp .num{ opacity: 0; }
+  .card.checked .stamp .mark{ opacity: 1; transform: scale(1); }
+
+  .card-body{ flex: 1; }
+
+  .kind{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 5px;
+  }
+
+  .card-title{
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: 16.5px;
+    color: var(--indigo-deep);
+    margin: 0 0 5px;
+    transition: color 0.25s ease, text-decoration-color 0.25s ease;
+  }
+
+  .card.checked .card-title{
+    color: #8a8378;
+    text-decoration: line-through;
+    text-decoration-color: var(--vermillion);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .card-desc{
+    font-size: 13.5px;
+    color: var(--ink);
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .card.checked .card-desc{ opacity: 0.45; }
+
+  footer{
+    text-align: center;
+    margin-top: 50px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--indigo);
+    opacity: 0.55;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 420px){
+    .hero{ padding: 44px 0 30px; }
+    .rules{ padding: 20px; }
+    .card{ padding: 16px 14px; gap: 13px; }
+    .stamp{ width: 40px; height: 40px; font-size: 15px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-kanji">祝</div>
+    <div class="eyebrow">12 retos</div>
+    <h1>Gymcana <span>Nipona</span></h1>
+    <p class="subtitle">Como la entrega tradicional del regalo se ha visto truncada, hemos redefinido las reglas del juego. Cada prueba superada es un paso más hacia el torii final. </p>
+    <div class="names">ANDREA &amp; ÁLVARO — 和 — LUNA DE MIEL</div>
+  </div>
+
+  <div class="rules">
+    <h2>Reglas de la Gymcana</h2>
+    <ol>
+      <li>Un reto al día. <b>Excepción:</b> un único día podéis encadenar dos seguidos — Sabemos que sois alumnos muy aplicados.</li>
+      <li>El orden es libre: elegid los retos como queráis.</li>
+      <li>Mínimo <b>una eviencia enviada cada día</b> del viaje, salvo cuando useis la regla número 2. Nos vale foto o vídeo, lo que mejor capture el momento.</li>
+    </ol>
+  </div>
+
+  <div class="progress-block">
+    <div class="progress-label">
+      <span>PROGRESO</span>
+      <span><span id="progressCount">0</span> / 12</span>
+    </div>
+    <div class="torii-path" id="toriiPath"></div>
+    <div class="torii-icon" id="toriiIcon">⛩</div>
+    <div class="complete-msg" id="completeMsg">おめでとう — gymcana completada. Gracias por tantos buenos recuerdos 🎬</div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <footer>EL TACHADO SE GUARDA EN ESTE DISPOSITIVO Y NAVEGADOR</footer>
+
+</div>
+
+<script>
+  const challenges = [
+    { kind: "Foto", title: "Algo rojo japonés", desc: "Un torii, una linterna, un buzón, un semáforo — lo que sea, con tal de que sea de un rojo bien nipón." },
+    { kind: "Foto o vídeo", title: "Lo primero que no sepáis pronunciar", desc: "Un plato, un cartel, una palabra. Foto del objeto y, si os atrevéis, vídeo intentando decirlo en voz alta." },
+    { kind: "Foto", title: "Un lugar que os deje sin palabras", desc: "Templo, santuario, jardín zen — algo tradicional que merezca la foto de los dos delante." },
+    { kind: "Foto", title: "Con la yukata puesta", desc: "Si hay noche de ryokan, esta es fácil. Si no, buscadla igualmente." },
+    { kind: "Vídeo", title: "Un \"gracias\" en japonés", desc: "Grabad un arigato (o lo que hayáis aprendido) en el momento en que lo uséis de verdad." },
+    { kind: "Foto", title: "La cola más larga del viaje", desc: "La que os haga dudar de si merece la pena. Foto haciéndola, cuanto más resignados salgáis, mejor." },
+    { kind: "Foto o audio", title: "Algo que os recuerde a casa", desc: "En pleno Japón, algo que os transporte de vuelta. Foto y, si queréis, un audio contando por qué." },
+    { kind: "Foto", title: "Comida de puesto callejero", desc: "Foto comiéndola, a poder ser con las manos y sin servilletas de por medio." },
+    { kind: "Foto", title: "El cartel más random que veáis", desc: "Ese letrero que no entendéis pero que merece una foto igualmente." },
+    { kind: "Foto o vídeo", title: "Karaoke, purikura o experiencia típica", desc: "Lo que os pille: una sesión de karaoke, un fotomatón purikura, lo que sea genuinamente japonés y divertido." },
+    { kind: "Foto", title: "El mejor atardecer o vista nocturna", desc: "El que os haga parar a mirar en silencio un rato." },
+    { kind: "Foto + palabra", title: "Selfie de despedida", desc: "El último día, los dos juntos, y una sola palabra que resuma el viaje." },
+  ];
+
+  const STORAGE_KEY = "gymcana-nipona-progreso";
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+
+  function saveState(state){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  const state = loadState();
+  const listEl = document.getElementById("list");
+  const pathEl = document.getElementById("toriiPath");
+
+  challenges.forEach((c, i) => {
+    const stone = document.createElement("div");
+    stone.className = "stone";
+    stone.id = "stone-" + i;
+    pathEl.appendChild(stone);
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = "card-" + i;
+    card.innerHTML = `
+      <div class="stamp">
+        <span class="num">${String(i+1).padStart(2,"0")}</span>
+        <span class="mark">祝</span>
+      </div>
+      <div class="card-body">
+        <div class="kind">${c.kind}</div>
+        <p class="card-title">${c.title}</p>
+        <p class="card-desc">${c.desc}</p>
+      </div>
+    `;
+    card.addEventListener("click", () => toggle(i));
+    listEl.appendChild(card);
+  });
+
+  function toggle(i){
+    state[i] = !state[i];
+    saveState(state);
+    render();
+  }
+
+  function render(){
+    let count = 0;
+    challenges.forEach((c, i) => {
+      const done = !!state[i];
+      document.getElementById("card-" + i).classList.toggle("checked", done);
+      document.getElementById("stone-" + i).classList.toggle("done", done);
+      if (done) count++;
+    });
+    document.getElementById("progressCount").textContent = count;
+    const icon = document.getElementById("toriiIcon");
+    const msg = document.getElementById("completeMsg");
+    const complete = count === challenges.length;
+    icon.classList.toggle("lit", complete);
+    msg.classList.toggle("show", complete);
+  }
+
+  render();
+</script>
+
+</body>
+</html>
